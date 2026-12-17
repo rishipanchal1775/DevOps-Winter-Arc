@@ -1,0 +1,37 @@
+
+                         INTERNET USERS
+                                |
+                              HTTPS
+                                |
+                     +----------------------+
+                     | Application Load     |
+                     | Balancer (ALB)       |
+                     | Public Subnets       |
+                     +----------+-----------+
+                                |
+                    Health-checked traffic
+                                |
+              +-----------------+-----------------+
+              |                                   |
+          AZ-A REGION                          AZ-B REGION
+              |                                   |
+     +--------------------+             +--------------------+
+     | Private Subnet A   |             | Private Subnet B   |
+     |                    |             |                    |
+     | EC2 App Instance   |             | EC2 App Instance   |
+     |                    |             |                    |
+     +---------+----------+             +----------+---------+
+               |                                   |
+               +----------------+------------------+
+                                |
+                         Database traffic
+                                |
+                    +-----------+-----------+
+                    |                       |
+             +-------------+         +---------------+
+             | RDS Primary | ------> | RDS Standby   |
+             | AZ-A        |  Sync   | AZ-B          |
+             +-------------+         +---------------+
+                                |
+                       Multi-AZ RDS
+                         High Availability
