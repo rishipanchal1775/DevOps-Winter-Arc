@@ -1,0 +1,60 @@
+groups:
+  - name: checkout-slo-alerts
+    rules:
+
+      # Critical: User-facing 5xx error ratio
+      - alert: CheckoutHighErrorRatio
+        expr: |
+          (
+            sum(rate(http_requests_total{
+              service="checkout",
+              status=~"5.."
+            }[5m]))
+            /
+            sum(rate(http_requests_total{
+              service="checkout"
+            }[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          service: checkout
+        annotations:
+          summary: "Checkout API 5xx error ratio is above 5%"
+          description: "More than 5% of Checkout API requests are failing for 5 minutes."
+
+      # Critical: High p99 latency
+      - alert: CheckoutHighP99Latency
+        expr: |
+          histogram_quantile(
+            0.99,
+            sum by (le) (
+              rate(http_request_duration_seconds_bucket{
+                service="checkout"
+              }[5m])
+            )
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: critical
+          service: checkout
+        annotations:
+          summary: "Checkout API p99 latency is above 500ms"
+          description: "Checkout API p99 latency has exceeded 500ms for 5 minutes."
+
+      # Warning: Sustained CPU saturation
+      - alert: CheckoutSustainedHighCPU
+        expr: |
+          sum by (pod) (
+            rate(container_cpu_usage_seconds_total{
+              container!="",
+              pod=~"checkout.*"
+            }[5m])
+          ) > 0.70
+        for: 15m
+        labels:
+          severity: warning
+          service: checkout
+        annotations:
+          summary: "Checkout Pod CPU usage is sustained above 0.70 cores"
+          description: "Investigate capacity and CPU usage. This is a warning, not a paging alert."
