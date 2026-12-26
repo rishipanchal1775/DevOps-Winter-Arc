@@ -1,0 +1,16 @@
+[0m[1mlocal_file.service_config: Refreshing state... [id=8ecacf61d99dfc79d651a0713c0def12e0253ea3][0m
+
+Terraform will perform the following actions:
+
+[1m  # local_file.app_config[0m has moved to [1mlocal_file.service_config[0m
+[0m    resource "local_file" "service_config" {
+        id                   = "8ecacf61d99dfc79d651a0713c0def12e0253ea3"
+        [90m# (10 unchanged attributes hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 0 to destroy.
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
